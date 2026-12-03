@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS registrar_lotes;
+
+USE registrar_lotes;
+
+CREATE TABLE IF NOT EXISTS lotes(
+id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+nombre VARCHAR(100) NOT NULL,
+area VARCHAR(10) NOT NULL,
+descripcion VARCHAR(20) NOT NULL,
+cantidad VARCHAR(10) NOT NULL
+);
+
+CREATE USER 'registrar_app'@'1.27.0.0.1'IDENTIFIED BY '1234';
+GRANT SELECT,INSERT,DELETE ON registrar_lotes.lotes TO 'registrar_app'@'1.27.0.0.1';
+
